@@ -10,339 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#f8f6f1;--warm:#f1ede4;--white:#fff;--ink:#1f2328;--muted:#5b6168;--line:#ded8cc;
-  --green:#0b5d45;--deep:#083f31;--mint:#e3f1ec;--navy:#17233c;--amber:#9b6414;
-  --wide:1200px;--xwide:1360px;--gutter:clamp(20px,5vw,64px);--y:clamp(64px,7.5vw,112px);
-  --num:"Inter","Noto Sans TC",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,h4,p,figure,ul,ol,dl,dd{margin:0;padding:0}
-ul,ol{list-style:none}
-h1,h2,h3{text-wrap:balance}
-h1{font-size:clamp(40px,6.4vw,88px);line-height:1.12;letter-spacing:-.035em;font-weight:900}
-h2{font-size:clamp(32px,4.4vw,60px);line-height:1.2;letter-spacing:-.03em;font-weight:900}
-h3{font-size:clamp(23px,2.4vw,32px);line-height:1.35;letter-spacing:-.015em;font-weight:800}
-h4{font-size:17px;line-height:1.5;font-weight:700}
-p{color:var(--muted)}
-a{color:inherit}
-img{display:block;max-width:100%;height:auto}
-button,input{font:inherit}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.wrap{max-width:calc(var(--wide) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
-.xwrap{max-width:calc(var(--xwide) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
-#top{scroll-margin-top:56px}
-section.chapter{padding:var(--y) 0;scroll-margin-top:56px}
-.h2-long{font-size:clamp(30px,3.9vw,50px);line-height:1.32}
-.kicker{font:700 13px/1 var(--num);letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.kicker::after{content:"";width:44px;height:1px;background:currentColor;opacity:.5}
-.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.85;max-width:34em;margin-top:22px}
-.cap{font-size:13px;color:var(--muted);line-height:1.7;margin-top:12px}
-
-/* ---- nav ---- */
-.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .xwrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:56px}
-.brand{font-size:13px;font-weight:800;letter-spacing:.1em;text-decoration:none;white-space:nowrap}
-.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.top nav::-webkit-scrollbar{display:none}
-.top nav a{font-size:13px;text-decoration:none;color:var(--muted);padding:4px 12px;border-radius:99px;white-space:nowrap}
-.top nav a:hover{color:var(--ink)}
-.top nav a[aria-current="true"]{background:var(--green);color:#fff;font-weight:700}
-[hidden]{display:none!important}
-.tleft{display:flex;align-items:center;gap:16px}
-.back{font-size:13px;text-decoration:none;color:var(--muted);white-space:nowrap}
-.pager{border-top:1px solid var(--line);background:var(--white);padding:28px 0}
-.pager .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
-.pager a{text-decoration:none;font-weight:700}
-.pager small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.pager [data-nav="prev"]{grid-column:1}
-.pager [data-nav="home"]{grid-column:2;text-align:center}
-.pager [data-nav="next"]{grid-column:3;text-align:right}
-.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--green);width:0}
-@media (max-width:720px){.brand{display:none}.top .xwrap{padding:0 12px}}
-
-/* ---- frames ---- */
-.shot{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #1f232814,0 28px 60px -34px #1f232866}
-.shot>.bar{height:28px;background:#ece8df;display:flex;align-items:center;gap:6px;padding:0 12px}
-.bar i{width:8px;height:8px;border-radius:50%;background:#c9c3b6}
-.phone{border:7px solid #1f2328;border-radius:34px;overflow:hidden;background:#1f2328;box-shadow:0 30px 60px -24px #1f232880}
-.phone img{border-radius:27px;width:100%}
-.zoom{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;text-align:left}
-.zoom img{width:100%}
-
-/* ---- hero ---- */
-.hero{padding-top:clamp(44px,6vw,84px)}
-.hero-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
-.hero-side p{font-size:17px}
-.badge{display:inline-block;margin-top:20px;border:1px solid var(--green);border-radius:99px;padding:3px 14px;font-size:13px;font-weight:700;color:var(--green);line-height:1.8}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:6px;background:var(--green);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--green);cursor:pointer}
-.btn:hover{background:var(--deep)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:#1f232840}
-.btn.ghost:hover{background:var(--white)}
-.stage{position:relative;margin-top:clamp(32px,4.5vw,60px);padding:0 9% clamp(36px,6vw,72px) 0}
-.stage .phone{position:absolute;right:0;bottom:0;width:19%;min-width:104px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 40px;border-block:1px solid var(--line);padding:18px 0;margin-top:40px;font-size:14px}
-.facts div{display:flex;gap:12px}
-.facts dt{color:var(--muted)}
-.facts dd{font-weight:700}
-
-/* ---- 01 overview ---- */
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,7vw,112px);align-items:start}
-.statement{font-size:clamp(24px,2.8vw,38px);line-height:1.6;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
-.statement em{font-style:normal;background:linear-gradient(transparent 64%,#cfe6da 64% 94%,transparent 94%)}
-.goals{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin-top:48px}
-.goals li{border-top:1px solid var(--ink);padding-top:14px}
-.goals p{font-size:14px;margin-top:4px}
-.sites{margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:1fr 40px 1.5fr 40px 1fr;align-items:stretch}
-.site{border:1px solid var(--line);padding:24px;border-radius:8px;display:flex;flex-direction:column;justify-content:center}
-.site small{font-size:12px;color:var(--muted)}
-.site p{font-size:14px;margin-top:6px}
-.site.focus{background:var(--green);border-color:var(--green);color:#fff;padding:36px}
-.site.focus p,.site.focus small{color:#d4e9df}
-.site.focus h4{font-size:26px}
-.link-arrow{display:grid;place-items:center;color:var(--muted)}
-
-/* ---- 02 challenges ---- */
-.challenges{background:var(--warm)}
-.ch{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,44px);padding:32px 0;border-top:1px solid #c9c1b0;align-items:center}
-.ch:first-of-type{margin-top:40px}
-.ch .n{font:400 clamp(44px,5vw,72px)/1 var(--num);color:var(--green);align-self:start}
-.ch small{display:block;font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--muted);margin-bottom:8px}
-.ch p{font-size:15px;margin-top:8px}
-.ch .fix small{color:var(--green)}
-.detail{background:var(--white);border-radius:10px;padding:18px;box-shadow:0 18px 40px -30px #1f232880}
-.crop{overflow:hidden;position:relative;aspect-ratio:var(--w)/var(--h)}
-.crop img{width:calc(1440 / var(--w) * 100%);max-width:none;margin-left:calc(var(--x) / var(--w) * -100%);margin-top:calc(var(--y) / var(--w) * -100%)}
-
-/* ---- 03 architecture ---- */
-.tree{margin-top:48px;text-align:center}
-.root{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:10px 36px;font-weight:700}
-.branches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:28px;position:relative;text-align:left}
-.branches::before{content:"";position:absolute;left:8.3%;right:8.3%;top:-14px;border-top:1px solid #9d988d}
-.branches::after{content:"";position:absolute;left:50%;top:-28px;height:14px;border-left:1px solid #9d988d}
-.branches li{border-top:3px solid var(--green);background:var(--white);padding:14px;border-radius:0 0 8px 8px;position:relative}
-.branches li::before{content:"";position:absolute;left:50%;top:-17px;height:14px;border-left:1px solid #9d988d}
-.branches h4{font-size:15px}
-.branches span{display:block;font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:6px}
-.external{margin-top:14px;font-size:13px;color:var(--muted)}
-.flows{margin-top:56px}
-.flow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line);align-items:center}
-.steps{display:flex;flex-wrap:wrap;gap:10px 0;align-items:center}
-.steps li{display:flex;align-items:center;font-size:13.5px}
-.steps li span{border:1px solid #1f232833;background:var(--white);border-radius:99px;padding:5px 14px}
-.steps li+li::before{content:"";width:18px;border-top:1px solid #9d988d}
-.steps li.opt span{border-style:dashed;background:transparent;color:var(--muted)}
-.steps li.out span{background:var(--warm)}
-.steps li.key span{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
-.states{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line);padding-top:24px}
-.states p{font-size:14px;margin-top:4px}
-.wfs{margin-top:64px;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr) minmax(0,2.4fr);gap:32px;align-items:start}
-.compare{position:relative;aspect-ratio:1440/800;--p:50%;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #1f232814,0 28px 60px -34px #1f232866}
-.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.compare .before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
-.compare .handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--green);pointer-events:none}
-.compare .handle::after{content:"↔";position:absolute;top:50%;left:50%;translate:-50% -50%;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
-.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.compare:focus-within{outline:3px solid var(--green);outline-offset:3px}
-.compare .tag{position:absolute;bottom:12px;font-size:12px;font-weight:700;background:#1f2328d9;color:#fff;border-radius:4px;padding:2px 10px;pointer-events:none}
-.compare .tag.l{left:12px}.compare .tag.r{right:12px;background:var(--green)}
-.wf{max-height:390px;overflow:hidden;border-radius:8px;border:1px solid var(--line);background:var(--white)}
-
-/* ---- 04 highlights ---- */
-.highlights{background:var(--white)}
-.hl-num{font:700 14px/1 var(--num);color:var(--green);display:block;margin-bottom:14px}
-.magnify{background:var(--paper);border-radius:16px;padding:clamp(14px,2.2vw,28px)}
-.annot{position:relative;box-shadow:0 30px 60px -36px #1f232880;background:var(--paper)}
-.swipe{overflow-x:auto;padding:16px;margin:-16px}
-.dot{position:absolute;left:var(--l);top:var(--t);translate:-50% -50%;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font:700 13px/30px var(--num);text-align:center;box-shadow:0 0 0 4px #fff}
-.states-list li{border-top:1px solid var(--line);padding:10px 0}
-.states-list p{font-size:14px}
-.legend,.steps4{display:grid;gap:12px;margin-top:22px}
-.legend li,.steps4 li{font-size:14px;color:var(--muted);line-height:1.7}
-.legend b,.steps4 b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px}
-.legend b i,.steps4 b i,.cn{font:700 12px/22px var(--num);font-style:normal;width:22px;height:22px;flex:none;text-align:center;border-radius:50%;background:var(--green);color:#fff;display:inline-block}
-.cn{margin-right:8px;vertical-align:1px}
-.defs{margin-top:22px}
-.defs div{border-top:1px solid #ffffff33;padding:10px 0}
-.defs dt{font-weight:700;font-size:15px}
-.defs dd{font-size:13.5px;line-height:1.7}
-
-/* 04 — shared stage. Default = plain vertical reading order. */
-.hl{padding-block:clamp(56px,7vw,88px);border-top:1px solid var(--line)}
-.hl:first-of-type{border-top:0;padding-top:clamp(28px,4vw,48px)}
-.hl-copy{max-width:720px}
-.hl-copy h3{font-size:clamp(23px,2.4vw,32px)}
-.hl-copy>p{margin-top:14px}
-.hl-frames{display:grid;gap:clamp(28px,4vw,48px);margin-top:36px;max-width:1000px}
-.frame{margin:0;min-width:0}
-.frame.row .shot{width:min(100%,420px);margin:0 auto}
-.s-nav,.subs{display:none}
-.hl[data-hl="4"]{background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}
-.hl[data-hl="4"] h3,.hl[data-hl="4"] h4,.hl[data-hl="4"] dt{color:#fff}
-.hl[data-hl="4"] p,.hl[data-hl="4"] .cap,.hl[data-hl="4"] dd{color:#cfe3da}
-.hl[data-hl="4"] .hl-num{color:#8fd0b3}
-.subs{gap:6px;margin-bottom:18px}
-.subs i{width:28px;height:3px;border-radius:2px;background:var(--line);transition:background-color .3s}
-.subs i.on{background:var(--green)}
-.hl[data-hl="4"] .subs i{background:#ffffff40}.hl[data-hl="4"] .subs i.on{background:#8fd0b3}
-.s-nav button{width:36px;height:36px;border-radius:50%;border:1px solid #1f232840;background:transparent;color:var(--ink);font:700 14px/1 var(--num);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
-.s-nav button:hover{background:var(--paper)}
-.s-nav button[aria-current="step"]{background:var(--green);border-color:var(--green);color:#fff}
-.pin[data-hl="4"] .s-nav button{border-color:#ffffff59;color:#fff}
-.pin[data-hl="4"] .s-nav button:hover{background:#ffffff1a}
-.pin[data-hl="4"] .s-nav button[aria-current="step"]{background:#8fd0b3;border-color:#8fd0b3;color:var(--deep)}
-
-/* 04 — pinned mode (JS adds .pinned when width, height and motion preference allow) */
-.pinned .track{height:calc(var(--n) * var(--step) + 100svh - 56px)}
-.pinned .pin{position:sticky;top:56px;height:calc(100svh - 56px);display:flex;align-items:center;background:var(--white);transition:background-color .6s var(--ease)}
-.pinned .pin[data-hl="4"]{background:var(--deep)}
-.pinned .story{width:100%;display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);grid-template-rows:auto auto;column-gap:clamp(32px,3.5vw,48px);align-content:center;--imgh:calc(100svh - 56px - 32px - 56px)}
-.pinned .s-nav{display:flex;gap:8px;grid-column:1;grid-row:1;margin-bottom:22px}
-.pinned .subs{display:flex}
-.pinned .hl,.pinned .hl-frames{display:contents}
-.pinned .hl-copy{grid-column:1;grid-row:2;align-self:start}
-.pinned .hl-copy h3{font-size:clamp(21px,1.9vw,26px);line-height:1.4}
-.pinned .hl-copy>p{font-size:14.5px;margin-top:10px;line-height:1.75}
-.pinned .legend,.pinned .steps4{gap:8px;margin-top:16px}
-.pinned .legend li,.pinned .steps4 li,.pinned .states-list p,.pinned .defs dd{font-size:13px;line-height:1.6}
-.pinned .legend b,.pinned .steps4 b,.pinned .states-list h4{font-size:14px}
-.pinned .states-list{margin-top:14px}
-.pinned .states-list li{padding:8px 0}
-.pinned .defs{margin-top:14px}.pinned .defs div{padding:8px 0}
-.pinned .steps4 li{opacity:.5;transition:opacity .35s}
-.pinned .steps4 li.cur{opacity:1}
-.pinned .frame{grid-column:2;grid-row:1/-1;height:0;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transform:translateY(28px)}
-.pinned .frame>*{flex:none}
-.pinned .frame.past{transform:translateY(-28px)}
-.pinned .hl-copy{transform:translateY(12px)}
-.pinned .frame,.pinned .hl-copy{opacity:0;visibility:hidden;transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
-.pinned .frame.on,.pinned .hl-copy.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.pinned .frame .shot{width:min(100%,calc(var(--imgh) * var(--r,1.6)))}
-.pinned .frame.wide{width:100%}
-.pinned .frame.wide .magnify{width:100%}
-.pinned .frame.row{flex-direction:row;justify-content:center;gap:40px}
-.pinned .frame.row .shot{width:calc(var(--imgh) * var(--r));max-width:46%;flex:none;margin:0}
-.pinned .frame.row .cap{max-width:300px;font-size:14px}
-.pinned .hl{padding:0;border:0}
-.pinned .frame .cap{margin:0;text-align:center}
-/* 矮視窗（一般筆電、含縮放後的 Windows 筆電）：緊湊左欄、放大右欄可用高度 */
-@media (max-height:720px){
-  .pinned .story{--imgh:calc(100svh - 56px - 24px - 44px)}
-  .pinned .s-nav{margin-bottom:12px}
-  .pinned .s-nav button{width:30px;height:30px;font-size:13px}
-  .pinned .subs{margin-bottom:10px}
-  .pinned .hl-num{display:none}
-  .pinned .hl-copy h3{font-size:19px;line-height:1.35}
-  .pinned .hl-copy>p{font-size:13px;line-height:1.65;margin-top:6px}
-  .pinned .legend,.pinned .steps4{gap:6px;margin-top:10px}
-  .pinned .legend li,.pinned .steps4 li,.pinned .states-list p,.pinned .defs dd{font-size:12.5px;line-height:1.55}
-  .pinned .legend b,.pinned .steps4 b,.pinned .states-list h4,.pinned .defs dt{font-size:13px}
-  .pinned .states-list{margin-top:8px}.pinned .states-list li{padding:5px 0}
-  .pinned .defs{margin-top:8px}.pinned .defs div{padding:5px 0}
-}
-/* ---- 05 system ---- */
-.found{display:grid;grid-template-columns:minmax(0,15fr) minmax(0,9fr);gap:clamp(32px,4vw,56px);margin-top:56px;align-items:start}
-.found h4{padding-bottom:10px;border-bottom:1px solid var(--ink)}
-.type li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
-.type small,.tokens small{font:500 12px/1.6 var(--num);color:var(--muted)}
-.type b{display:block;font-size:13px;color:var(--ink)}
-.type span{line-height:1.4;font-size:min(var(--s),3.3vw);font-weight:var(--w,400)}
-.tokens li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font:500 13px/1.6 var(--num)}
-.tokens i{width:14px;height:14px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px #1f232826}
-.found .sub{margin-top:32px}
-.space{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;padding-top:16px;font:500 12px/1.6 var(--num);color:var(--muted);text-align:center}
-.space i{display:block;width:var(--v);height:var(--v);min-width:4px;margin:0 auto 4px;background:#2e9a78}
-.space.radius i{width:52px;height:36px;border-radius:var(--v);background:var(--warm);border:1px solid #9d988d}
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:56px;align-items:start}
-.tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tile img{width:100%}
-.tile figcaption{font-size:13px;color:var(--muted);padding:12px 20px;border-top:1px solid var(--line);background:var(--white)}
-.s7{grid-column:span 7}.s5{grid-column:span 5}
-.stack{display:grid;gap:20px}
-.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:20px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.swatches li{height:112px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);color:var(--t,#fff);font-size:12px;line-height:1.5}
-.swatches b{font-size:13px}
-.rules{margin-top:72px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
-.rules ol li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:16px 0;border-top:1px solid var(--line)}
-.rules ol p{font-size:14.5px}
-.resp{margin-top:72px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:clamp(20px,4vw,56px);align-items:start}
-.resp figure:last-child{margin-top:64px}
-
-/* ---- 06 prototype ---- */
-.proto{background:var(--navy);color:#fff}
-.proto p,.proto .cap{color:#c5cede}
-.proto .kicker{color:#8fd0b3}
-.proto-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
-.proto .btn{background:#fff;color:var(--navy);border-color:#fff}
-.proto .btn.ghost{background:transparent;color:#fff;border-color:#ffffff59}
-.proto .btn.ghost:hover{background:#ffffff1a}
-.player{margin-top:56px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;position:relative;background:#0e1628}
-.player iframe{width:100%;height:100%;border:0}
-.player>img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:.5}
-.player button{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap}
-.paths{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
-.paths a{display:block;border-top:1px solid #ffffff4d;padding-top:16px;text-decoration:none}
-.paths a:hover{border-top-color:#8fd0b3}
-.paths b{display:block}
-.paths span{font-size:13px;color:#c5cede}
-
-footer{background:var(--paper);padding:48px 0 56px;font-size:13px;color:var(--muted);line-height:1.9}
-footer h4{color:var(--ink);font-size:14px;margin-bottom:8px}
-
-.to-top{position:fixed;right:20px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:2px solid var(--green);background:#fff;color:var(--green);display:grid;place-items:center;text-decoration:none;font-size:20px;transition:opacity .3s,visibility .3s}
-.to-top.off{opacity:0;visibility:hidden}
-dialog{border:0;padding:0;width:96vw;max-width:96vw;height:94vh;max-height:94vh;background:var(--paper);border-radius:10px;overflow:hidden}
-dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:#0e1628e6}
-.dbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px 8px 20px;font-size:13px;border-bottom:1px solid var(--line)}
-.dbar button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 14px;cursor:pointer}
-.dbody{overflow:auto;flex:1;padding:20px}
-.dbody img{margin:0 auto;width:auto;max-width:min(100%,1440px)}
-.dbody.actual img{max-width:none;width:1440px}
-html:has(dialog[open]){overflow:hidden}
-
-@media (prefers-reduced-motion:no-preference){
-  .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-  .js .rv.in{opacity:1;transform:none}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-@media (max-width:960px){
-  .found,.hero-head,.split,.rules,.proto-head{grid-template-columns:minmax(0,1fr);gap:28px}
-  .sites{grid-template-columns:1fr}
-  .link-arrow{height:36px;rotate:90deg}
-  .ch{grid-template-columns:64px minmax(0,1fr);align-items:start}
-  .ch>:not(.n){grid-column:2}
-  .ch .n{grid-row:1/span 3}
-  .branches{grid-template-columns:repeat(2,1fr)}
-  .branches::before,.branches::after,.branches li::before{display:none}
-  .flow{grid-template-columns:1fr;gap:12px}
-  .states{grid-template-columns:1fr 1fr}
-  .wfs{grid-template-columns:1fr 1fr}
-  .wfs>:first-child{grid-column:1/-1}
-  .s7,.s5{grid-column:1/-1}
-  .swatches{grid-template-columns:repeat(3,1fr)}
-  .resp{grid-template-columns:1fr 1fr}
-  .type span{font-size:min(var(--s),7vw)}
-  .resp>:first-child{grid-column:1/-1}
-  .paths{grid-template-columns:1fr 1fr}
-}
-@media (max-width:560px){
-  .goals,.states,.paths{grid-template-columns:1fr}
-  .rules ol li{grid-template-columns:1fr;gap:4px}
-  .annot{width:680px}
-  .type li{grid-template-columns:minmax(0,1fr);gap:2px}
-  .type b{display:inline;margin-right:8px}
-  .space:not(.radius){gap:6px}
-  .space:not(.radius) i{width:calc(var(--v) * .75);height:calc(var(--v) * .75)}
-  .player{aspect-ratio:3/4}
-}
-</style>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/sticky-scroll.css">
 </head>
 <body>
 
@@ -371,7 +43,7 @@ html:has(dialog[open]){overflow:hidden}
     <div>
       <div class="kicker">UI/UX Case Study</div>
       <h1>國泰投信<br>ETF 息收專區改版</h1>
-      <p class="badge">自主改版提案・非國泰投信官方網站</p>
+      <p class="badge">自主設計提案 · 2026</p>
     </div>
     <div class="hero-side">
       <p>整合商品探索、配息資訊與現金流規劃的息收投資主題平台。</p>
@@ -379,6 +51,10 @@ html:has(dialog[open]){overflow:hidden}
         <a class="btn" href="https://www.figma.com/proto/xqBQmoJsfIgLdX9V1qCLr9/?page-id=43%3A2&amp;node-id=43-3&amp;starting-point-node-id=43%3A3&amp;scaling=scale-down-width" target="_blank" rel="noopener">開啟 Prototype ↗</a>
         <a class="btn ghost" href="#highlights">看設計亮點</a>
       </div>
+      <p class="tools">
+        <a href="https://www.figma.com/design/xqBQmoJsfIgLdX9V1qCLr9/?node-id=43-2" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 6.5h11M6.5 6.5v7"/></svg>Figma 設計檔<svg class="ext" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8"/></svg></a>
+        <a href="https://www.figma.com/board/q8Kphjm2ogH89IEBm886EF/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h11v6l-4 4h-7z"/><path d="M9.5 13.5v-4h4"/></svg>FigJam<svg class="ext" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8"/></svg></a>
+      </p>
     </div>
   </div>
   <div class="stage">
@@ -390,7 +66,6 @@ html:has(dialog[open]){overflow:hidden}
 </header>
 <div class="wrap">
   <dl class="facts">
-    <div><dt>性質</dt><dd>自主改版提案</dd></div>
     <div><dt>角色</dt><dd>UI/UX 設計</dd></div>
     <div><dt>範圍</dt><dd>桌機 Web＋390px 版型</dd></div>
     <div><dt>工具</dt><dd>Figma、FigJam</dd></div>
@@ -403,16 +78,17 @@ html:has(dialog[open]){overflow:hidden}
     <div class="split rv">
       <div>
         <div class="kicker">01 Overview</div>
-        <h2 class="h2-long">從投資需求出發，<br>重新連結<br>息收體驗</h2>
+        <h2>專案定位與設計目標</h2>
       </div>
       <div>
-        <p class="statement">讓使用者可以<em>逛商品</em>、<em>查配息</em>，也能<em>規劃每月想領的金額</em>。現金流規劃是差異化功能，但不是唯一的入口。</p>
-        <p class="lead">本專案依既有網站分析、品牌需求與使用情境推導設計方向，未經使用者研究；以下為設計目標，非驗證成果。視覺上不使用動物與卡通角色，呈現沉穩、大器的集團風格。</p>
+        <p class="statement">讓使用者能<em>瀏覽商品</em>、<em>查詢配息</em>，並<em>規劃每月想領取的金額</em>。現金流規劃是差異化功能，但不是唯一的入口。</p>
+        <p class="lead">本專案依既有網站分析、品牌定位與使用情境，推導出四個設計目標；視覺上以沉穩、大器的集團風格為基調。</p>
+        <p class="target"><b>目標使用者</b>具領息需求的存股族、準退休族，以及希望建立額外現金流的上班族。</p>
         <ul class="goals">
-          <li><h4>首頁</h4><p>一眼看懂網站提供什麼。</p></li>
-          <li><h4>商品探索</h4><p>快速分辨配息頻率與發放月份。</p></li>
-          <li><h4>現金流規劃</h4><p>設定目標後，能對照歷史試算。</p></li>
-          <li><h4>導購</h4><p>自然銜接到既有 ETF 專區。</p></li>
+          <li><h4>品牌體驗</h4><p>以沉穩、一致的視覺語彙，承接集團的專業與信任。</p></li>
+          <li><h4>商品探索</h4><p>依配息頻率與發放月份，快速辨識並比較商品。</p></li>
+          <li><h4>現金流規劃</h4><p>將配息月份與持有股數，轉為可對照領息目標的歷史試算。</p></li>
+          <li><h4>導流轉換</h4><p>以深連結銜接既有 ETF 專區，完成商品詳情與申購。</p></li>
         </ul>
       </div>
     </div>
@@ -422,8 +98,35 @@ html:has(dialog[open]){overflow:hidden}
       <div class="link-arrow" aria-hidden="true">→</div>
       <div class="site focus"><small>本次唯一改版對象</small><h4>息收網站</h4><p>整合活動、教育內容與工具，成為商品探索與現金流規劃的入口。</p></div>
       <div class="link-arrow" aria-hidden="true">→</div>
-      <div class="site"><small>既有</small><h4>ETF 專區</h4><p>商品詳情、比較與申購；以深連結導入，不重做。</p></div>
+      <div class="site"><small>既有</small><h4>ETF 專區</h4><p>商品詳情、比較與申購；以深連結導入，不在本次改版範圍。</p></div>
     </div>
+  </div>
+</section>
+
+<!-- before / after -->
+<section class="chapter ba" id="before-after" aria-labelledby="ba-h">
+  <div class="wrap">
+    <div class="ba-head rv">
+      <div class="kicker">Before / After</div>
+      <h2 id="ba-h">從商品行銷到息收規劃</h2>
+    </div>
+    <div class="ba-grid rv">
+      <figure class="before">
+        <div class="lab"><b>Before</b>原網站首頁</div>
+        <div class="shot"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button class="zoom" type="button" data-zoom="原網站首頁（國泰投信 ETF 息收網站，2026/12/21 截圖）"><img src="img/before-home.jpg" width="1910" height="952" alt="原網站首頁：00400A 主視覺橫幅、配息 ETF 總覽等導覽，下方為「12 月配息時程」入口" loading="lazy"></button>
+        </div>
+        <figcaption>以主打商品與配息活動作為主要溝通入口。</figcaption>
+      </figure>
+      <figure class="after">
+        <div class="lab"><b>After</b>改版後首頁</div>
+        <div class="shot"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button class="zoom" type="button" data-zoom="改版後首頁（桌機 1440）"><img src="img/home@2x.jpg" width="2880" height="1800" alt="改版後首頁：為理想生活，多一份準備；探索配息 ETF、查看配息月曆" loading="lazy"></button>
+        </div>
+        <figcaption>以生活情境與投資需求為入口，整合商品探索、配息資訊及領息規劃。</figcaption>
+      </figure>
+    </div>
+    <p class="src">原網站來源：國泰投信 ETF 息收網站，截圖日期 2026/12/21。點圖可查看完整截圖。</p>
   </div>
 </section>
 
@@ -431,26 +134,26 @@ html:has(dialog[open]){overflow:hidden}
 <section class="chapter challenges" id="challenges">
   <div class="wrap">
     <div class="kicker">02 Challenges</div>
-    <h2>三個問題，三個設計策略</h2>
+    <h2>三個問題與設計策略</h2>
 
     <article class="ch rv">
-      <span class="n" aria-hidden="true">1</span>
-      <div><small>問題</small><h4>品牌調性與信任</h4><p>動物卡通形象和集團的沉穩調性有落差。</p></div>
-      <div class="fix"><small>策略</small><h4>用屬性識別商品</h4><p>以配息頻率與實際發放月份建立識別環和月份條。</p></div>
-      <div class="detail"><div class="crop" style="--w:350;--h:110;--x:415;--y:562"><img src="img/explore@2x.jpg" width="2880" height="1800" alt="識別環與商品名稱局部" loading="lazy"></div></div>
+      <div><small>問題</small><h4>品牌調性與信任</h4><p>原站以角色與商品代碼辨識商品，適合活動溝通；但金融資訊的比較，與集團沉穩的品牌調性，需要另一套語彙。</p></div>
+      <div class="fix"><small>策略</small><h4>用屬性識別商品</h4><p>由角色化的商品溝通，轉為一致的金融品牌語彙：以配息頻率與實際發放月份建立識別環和月份條。</p></div>
+      <div class="detail ver">
+        <figure class="old"><span class="tag">原站・2026/12/21</span><img src="img/before-products.png" width="792" height="808" alt="原網站股票型 ETF 列表：以角色形象搭配商品代碼辨識 00881、00878、00735" loading="lazy"></figure>
+        <figure><span class="tag">新版</span><button class="zoom" type="button" data-zoom="商品探索：商品列含識別環、類型與配息頻率、月份條、加入組合"><div class="crop" style="--w:920;--h:276;--x:400;--y:548"><img src="img/explore@2x.jpg" width="2880" height="1800" alt="新版商品列：00725B 與 00878，各含識別環、商品名稱、類型與配息頻率標籤、12 個月份條、快速檢視與加入組合" loading="lazy"></div></button></figure>
+      </div>
     </article>
 
     <article class="ch rv">
-      <span class="n" aria-hidden="true">2</span>
-      <div><small>問題</small><h4>探索與資訊分散</h4><p>首頁偏重推廣，比較在 ETF 專區，配息時程又散在不同頁面。</p></div>
-      <div class="fix"><small>策略</small><h4>探索與月曆用同一套語言</h4><p>同一組商品資訊，單檔細節用快速檢視看。</p></div>
+      <div><small>問題</small><h4>探索與資訊分散</h4><p>首頁偏重推廣，比較在 ETF 專區，配息時程分散於不同頁面。</p></div>
+      <div class="fix"><small>策略</small><h4>探索與月曆用同一套語言</h4><p>同一組商品資訊；單檔細節以快速檢視呈現。</p></div>
       <div class="detail"><div class="crop" style="--w:600;--h:190;--x:120;--y:240"><img src="img/calendar@2x.jpg" width="2880" height="1800" alt="配息月曆月份列局部" loading="lazy"></div></div>
     </article>
 
     <article class="ch rv">
-      <span class="n" aria-hidden="true">3</span>
-      <div><small>問題</small><h4>工具各自獨立</h4><p>月曆和試算各自選標的，選好的商品帶不到下一步。</p></div>
-      <div class="fix"><small>策略</small><h4>共用「我的領息組合」</h4><p>三種入口共用 1–5 檔，只需要選一次。</p></div>
+      <div><small>問題</small><h4>工具各自獨立</h4><p>月曆與試算各自選擇標的，已選商品無法延續到下一步。</p></div>
+      <div class="fix"><small>策略</small><h4>共用「我的領息組合」</h4><p>三種入口共用 1–5 檔，商品只需選擇一次。</p></div>
       <div class="detail"><div class="crop" style="--w:410;--h:172;--x:980;--y:140"><img src="img/calc@2x.jpg" width="2880" height="1800" alt="試算摘要局部" loading="lazy"></div></div>
     </article>
   </div>
@@ -460,8 +163,8 @@ html:has(dialog[open]){overflow:hidden}
 <section class="chapter" id="architecture">
   <div class="wrap">
     <div class="kicker">03 UX Architecture</div>
-    <h2>三條路徑，一份組合</h2>
-    <p class="lead">有人想逛商品，有人想查哪個月配息，有人已經有目標金額。三條路徑都走得通，加入組合與試算一律選用。</p>
+    <h2>資訊架構與使用路徑</h2>
+    <p class="lead">使用者可能從商品、配息月份或目標金額切入；三條路徑皆可完成任務，加入組合與試算為選用功能。</p>
 
     <div class="tree rv" aria-label="資訊架構">
       <span class="root">ETF 息收網站</span>
@@ -517,7 +220,7 @@ html:has(dialog[open]){overflow:hidden}
 <section class="chapter highlights" id="highlights" style="padding-bottom:0">
   <div class="xwrap">
     <div class="kicker">04 Design Highlights</div>
-    <h2>四個讓資訊更好讀的設計</h2>
+    <h2>核心設計與高保真畫面</h2>
   </div>
 
   <div class="track" id="track">
@@ -533,11 +236,10 @@ html:has(dialog[open]){overflow:hidden}
         <article class="hl" data-hl="1">
           <div class="hl-copy" data-hl="1">
             <div class="subs" aria-hidden="true"><i></i></div>
-            <span class="hl-num">Highlight 1</span>
-            <h3>商品屬性識別<br>不用角色，用資料辨認商品</h3>
-            <p>識別環的 12 段代表 12 個月，從 12 點鐘方向順時針排列，有配息的月份填色。兩檔並排，互補的月份直接看得出來。</p>
+            <h3>商品屬性識別<span>用資料而非角色辨認商品</span></h3>
+            <p>識別環的 12 段代表 12 個月，從 12 點鐘方向順時針排列，有配息的月份填色。兩檔並排，互補的月份可直接比對。</p>
             <ol class="legend">
-              <li><b><i>1</i>識別環</b>遠看就能分辨配息節奏。</li>
+              <li><b><i>1</i>識別環</b>以圖形快速辨識配息節奏。</li>
               <li><b><i>2</i>屬性標籤</b>類型、頻率；風險等級寫「RR 見說明書」。</li>
               <li><b><i>3</i>月份條</b>列出實際發放月份，便於逐月比對。</li>
               <li><b><i>4</i>加入狀態</b>已加入的商品以深色框標示並置頂。</li>
@@ -552,22 +254,22 @@ html:has(dialog[open]){overflow:hidden}
               <span class="dot" style="--l:47%;--t:14%" aria-hidden="true">3</span>
               <span class="dot" style="--l:98%;--t:14%" aria-hidden="true">4</span>
             </div></div></div>
-            <figcaption class="cap">商品列放大｜兩檔月份互補，一眼看出差異。</figcaption>
+            <figcaption class="cap">商品列放大｜兩檔月份互補，可直接比對差異。</figcaption>
           </figure>
           </div>
         </article>
 
         <article class="hl" data-hl="2">
           <div class="hl-copy" data-hl="2">
-            <div class="subs" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="hl-num">Highlight 2</span>
-            <h3>配息資訊探索<br>先看月份，再看單檔</h3>
-            <p>配息月曆不必先設定目標：點月份就看到當月發放的商品、除息日、發放日與每單位配息。快速檢視從右側滑入，不離開目前頁面。</p>
+            <div class="subs" aria-hidden="true"><i></i><i></i></div>
+            <h3>配息資訊探索<span>先看月份，再看單檔</span></h3>
+            <p>配息月曆不需先設定目標：選擇月份即可查看當月發放的商品、除息日、發放日與每單位配息。快速檢視從右側滑入，不離開目前頁面。</p>
             <ul class="states-list">
               <li><h4>歷史紀錄</h4><p>資料基準日 2026/11/30 前已發放。</p></li>
               <li><h4>已公告，待發放</h4><p>發放日在基準日之後，不計入歷史已發放金額。</p></li>
-              <li><h4>依發放日分組</h4><p>月份指錢實際發放的月份，不是除息月份。</p></li>
+              <li><h4>依發放日分組</h4><p>月份指實際發放配息的月份，非除息月份。</p></li>
             </ul>
+            <div class="refmini"><button class="zoom" type="button" data-zoom="原網站：投資月曆生成結果（2026/12/21 截圖）"><img src="img/before-result.png" width="902" height="734" alt="原網站投資月曆生成結果：表格列出 00933B、00687B、00701 的配息月份與金額" loading="lazy"></button><p><b>原站對照・投資月曆生成結果</b>以表格列出所選商品的配息月份與金額。<span class="more">新版延伸為依月份瀏覽，並接續持股與歷史試算；兩邊日期與金額基準不同，僅比較呈現方式。</span></p></div>
           </div>
           <div class="hl-frames">
           <figure class="frame" data-hl="2" style="--r:1.6">
@@ -578,25 +280,21 @@ html:has(dialog[open]){overflow:hidden}
             <div class="shot"><button class="zoom" type="button" data-zoom="快速檢視 Drawer（00687B）"><img src="img/quickview.png" width="1056" height="1896" alt="快速檢視 Drawer：00687B 國泰20年美債，實際發放月份 1、4、7、10 月，加入後與已加入商品合計覆蓋 12／12 個月" loading="lazy"></button></div>
             <figcaption class="cap">快速檢視 Drawer｜獨立展示，情境為商品探索已加入 00725B、00878（覆蓋 8／12 個月）時開啟 00687B，加入後合計 12／12 個月。</figcaption>
           </figure>
-          <figure class="frame" data-hl="2" style="--r:2.567">
-            <div class="shot"><button class="zoom" type="button" data-zoom="配息月曆（12 月・已公告，待發放）"><div class="crop" style="--w:1232;--h:480;--x:104;--y:244"><img src="img/calendar.png" width="1440" height="900" alt="12 月標示已公告 2 檔，清單註明已公告、待發放" loading="lazy"></div></button></div>
-            <figcaption class="cap">12 月｜已公告、待發放與歷史紀錄分開標示。</figcaption>
-          </figure>
           </div>
         </article>
 
         <article class="hl" data-hl="3">
           <div class="hl-copy" data-hl="3">
             <div class="subs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <span class="hl-num">Highlight 3</span>
-            <h3>跨頁共用領息組合<br>選一次，一路帶到試算</h3>
+            <h3>跨頁共用領息組合<span>選一次，帶到試算</span></h3>
             <p>組合是選用功能，暫存於瀏覽器、不需登入。頁首入口全站固定，三種入口共用同一份 1–5 檔組合。</p>
             <ol class="steps4">
               <li data-sub="0"><b><i>1</i>設定目標</b>每月想領 NT$ 8,000，只用來與歷史配息比較。</li>
               <li data-sub="1"><b><i>2</i>帶著目標挑商品</b>加入兩檔後，歷史配息覆蓋 8／12 個月。</li>
               <li data-sub="2"><b><i>3</i>隨時確認組合</b>清空組合、清除目標、清除篩選三者互不影響。</li>
-              <li data-sub="3"><b><i>4</i>輸入持有股數</b>商品已經帶入，示範值不是建議。</li>
+              <li data-sub="3"><b><i>4</i>輸入持有股數</b>商品已帶入；示範值非投資建議。</li>
             </ol>
+            <div class="refmini"><button class="zoom" type="button" data-zoom="原網站：ETF 月曆生成機選擇畫面（2026/12/21 截圖）"><img src="img/before-generator.png" width="744" height="858" alt="原網站月曆生成機：月配、季配、半年配、年配分頁，列出 00878、00687B、00725B 供選擇" loading="lazy"></button><p><b>原站對照・月曆生成機</b>依配息頻率分頁選配商品，確認後生成月曆。<span class="more">新版改為篩選與比較，並可持續調整領息組合。</span></p></div>
           </div>
           <div class="hl-frames">
           <figure class="frame" data-hl="3" style="--r:1.6">
@@ -605,7 +303,7 @@ html:has(dialog[open]){overflow:hidden}
           </figure>
           <figure class="frame" data-hl="3" style="--r:1.6">
             <div class="shot"><button class="zoom" type="button" data-zoom="商品探索（已加入 2 檔）"><img src="img/explore@2x.jpg" width="2880" height="1800" alt="商品探索，已加入 2 檔，組合覆蓋 8／12 個月，選取列提供查看組合與開始持股試算" loading="lazy"></button></div>
-            <figcaption class="cap"><b class="cn">2</b>帶著目標挑商品｜選取列常駐，給兩個明確出口。</figcaption>
+            <figcaption class="cap"><b class="cn">2</b>帶著目標挑商品｜選取列常駐，提供查看組合與開始試算兩個出口。</figcaption>
           </figure>
           <figure class="frame row" data-hl="3" style="--r:0.515">
             <div class="shot"><button class="zoom" type="button" data-zoom="我的領息組合 Drawer"><img src="img/drawer@2x.png" width="976" height="1896" alt="我的領息組合抽屜：兩檔商品、覆蓋月份、領息目標" loading="lazy"></button></div>
@@ -621,9 +319,8 @@ html:has(dialog[open]){overflow:hidden}
         <article class="hl" data-hl="4">
           <div class="hl-copy" data-hl="4">
             <div class="subs" aria-hidden="true"><i></i><i></i></div>
-            <span class="hl-num">Highlight 4</span>
-            <h3>歷史配息試算<br>回顧過去，不預測未來</h3>
-            <p>先標明「假設持有・試算金額（非實際入帳）」，再給數字。平均低於目標時照實呈現差距，並提醒那只是平均。</p>
+            <h3>歷史配息試算<span>回顧過去，不預測未來</span></h3>
+            <p>先標明「假設持有・試算金額（非實際入帳）」，再呈現數字。平均低於目標時如實顯示差距，並註明僅為平均。</p>
             <dl class="defs">
               <div><dt>試算期間</dt><dd>2025/12/01–2026/11/30，依實際發放日與每單位配息換算；假設除息前已持有，未計稅費。</dd></div>
               <div><dt>達標月份</dt><dd>當月試算金額 ≥ 每月目標。</dd></div>
@@ -631,13 +328,13 @@ html:has(dialog[open]){overflow:hidden}
             </dl>
           </div>
           <div class="hl-frames">
-          <figure class="frame" data-hl="4" style="--r:2.199">
-            <div class="shot"><button class="zoom" type="button" data-zoom="歷史配息情境試算（完整結果區）" data-src="img/trial.png"><img src="img/trial-summary.png" width="1656" height="753" alt="期間已發放 NT$ 89,000，月均 NT$ 7,417，與目標差距 −NT$ 583；達標 8 個月，未覆蓋 4 個月" loading="lazy"></button></div>
-            <figcaption class="cap">摘要先講總額與差距，再把 12 個月逐一分成「達標」與「未覆蓋」。點圖看完整結果區。</figcaption>
+          <figure class="frame" data-hl="4" style="--r:2.435">
+            <div class="shot"><button class="zoom" type="button" data-zoom="歷史配息情境試算（完整結果區）" data-src="img/trial.png"><img src="img/trial-summary.png" width="1656" height="680" alt="期間已發放 NT$ 89,000，月均 NT$ 7,417，與目標差距 −NT$ 583；達標 8 個月，未覆蓋 4 個月" loading="lazy"></button></div>
+            <figcaption class="cap">摘要先呈現總額與差距，再將 12 個月分為「達標」與「未覆蓋」。點圖查看完整結果區。</figcaption>
           </figure>
           <figure class="frame" data-hl="4" style="--r:2.359">
             <div class="shot"><button class="zoom" type="button" data-zoom="歷史配息情境試算（完整結果區）" data-src="img/trial.png"><img src="img/trial-chart.png" width="1656" height="702" alt="每月試算金額長條圖，含每月目標 NT$ 8,000 虛線；1、4、7、10 月為 0" loading="lazy"></button></div>
-            <figcaption class="cap">長條分商品著色、虛線是目標、底色標出沒有配息的月份。示範股數，非建議。</figcaption>
+            <figcaption class="cap">長條依商品著色，虛線為目標，底色標示沒有配息的月份。示範股數，非建議。</figcaption>
           </figure>
           </div>
         </article>
@@ -650,8 +347,17 @@ html:has(dialog[open]){overflow:hidden}
 <section class="chapter" id="system">
   <div class="wrap">
     <div class="kicker">05 Design System</div>
-    <h2>同一種資訊，<br>每一頁都長一樣</h2>
-    <p class="lead">色彩與文字以變數管理，商品、月份、狀態與提醒由同一批元件組成。圓角偏小（4–8px），維持方正沉穩。</p>
+    <h2>元件與設計規範</h2>
+    <p class="lead">商品識別環、月份條與提醒元件承載金融資訊的表達；色彩與文字以變數管理。圓角偏小（4–8px），維持方正沉穩。</p>
+
+    <div class="bento rv">
+      <div class="s7 stack">
+        <figure class="tile"><button class="zoom" type="button" data-zoom="ProductMark 元件"><img src="img/ds-mark.png" width="1960" height="448" alt="ProductMark 商品識別環" loading="lazy"></button><figcaption>ProductMark：以圖形表示配息節奏。</figcaption></figure>
+        <figure class="tile"><button class="zoom" type="button" data-zoom="MonthStrip 元件"><img src="img/ds-strip.png" width="2496" height="368" alt="MonthStrip 月份條" loading="lazy"></button><figcaption>MonthStrip：商品列、篩選與主打卡共用。</figcaption></figure>
+        <figure class="tile"><button class="zoom" type="button" data-zoom="Notice 元件"><img src="img/ds-notice.png" width="1500" height="604" alt="Notice 提醒元件" loading="lazy"></button><figcaption>Notice：假設與揭露採固定樣式。</figcaption></figure>
+      </div>
+      <figure class="tile s5"><button class="zoom" type="button" data-zoom="Button 元件"><img src="img/ds-button.png" width="1784" height="1152" alt="Button 元件各種狀態" loading="lazy"></button><figcaption>Button：主要、框線、文字三層，含四種狀態。</figcaption></figure>
+    </div>
 
     <ul class="swatches rv" aria-label="主要色彩">
       <li style="--c:#0b5d45"><b>品牌綠</b>#0B5D45</li>
@@ -693,31 +399,11 @@ html:has(dialog[open]){overflow:hidden}
       </div>
     </div>
 
-    <div class="bento rv">
-      <div class="s7 stack">
-        <figure class="tile"><button class="zoom" type="button" data-zoom="ProductMark 元件"><img src="img/ds-mark.png" width="1960" height="448" alt="ProductMark 商品識別環" loading="lazy"></button><figcaption>ProductMark：配息節奏的縮寫。</figcaption></figure>
-        <figure class="tile"><button class="zoom" type="button" data-zoom="MonthStrip 元件"><img src="img/ds-strip.png" width="2496" height="368" alt="MonthStrip 月份條" loading="lazy"></button><figcaption>MonthStrip：商品列、篩選與主打卡共用。</figcaption></figure>
-        <figure class="tile"><button class="zoom" type="button" data-zoom="Notice 元件"><img src="img/ds-notice.png" width="1500" height="604" alt="Notice 提醒元件" loading="lazy"></button><figcaption>Notice：假設與揭露有固定的樣子。</figcaption></figure>
-      </div>
-      <figure class="tile s5"><button class="zoom" type="button" data-zoom="Button 元件"><img src="img/ds-button.png" width="1784" height="1152" alt="Button 元件各種狀態" loading="lazy"></button><figcaption>Button：主要、框線、文字三層，含四種狀態。</figcaption></figure>
-    </div>
-
-    <div class="rules rv">
-      <div><h3>金融資訊<br>設計規範</h3><p class="cap">取捨原則：寧可少做，也不讓畫面暗示「未來領得到」。</p></div>
-      <ol>
-        <li><h4>不做未來預估</h4><p>不推估配息、不由目標反推投入金額，也不用預估推薦商品。</p></li>
-        <li><h4>歷史與公告分開</h4><p>「歷史紀錄」與「已公告，待發放」分別標示。</p></li>
-        <li><h4>試算要說是試算</h4><p>金額旁標示假設持有、試算期間與非實際入帳。</p></li>
-        <li><h4>沒有的資料不填</h4><p>風險等級以公開說明書為準，不預填、不作篩選條件。</p></li>
-        <li><h4>揭露無所不在</h4><p>配息不保證、過去績效不代表未來；結果頁另附資料基準日與來源。</p></li>
-      </ol>
-    </div>
-
     <div class="resp rv">
       <div>
-        <h3>響應式成果</h3>
-        <p class="lead">390px 版型示範首頁與導覽。主視覺移到上方、按鈕改全寬；主導覽收進選單，「我的領息組合」留在頁首。</p>
-        <p class="cap">手機版呈現版型與導覽設計，並非完整手機 Prototype。</p>
+        <h3>Responsive Design｜行動版設計</h3>
+        <p class="lead">390px 行動版聚焦首頁、導覽與版面配置：主視覺移至上方，按鈕改為全寬；主導覽收進選單，「我的領息組合」維持在頁首。</p>
+        <p class="cap">展示範圍為首頁與導覽，非完整的手機 Prototype。</p>
       </div>
       <figure><div class="phone"><img src="img/m-hero.jpg" width="780" height="1688" alt="390px 首頁：圖在上、文字與全寬按鈕在下" loading="lazy"></div><figcaption class="cap">首頁</figcaption></figure>
       <figure><div class="phone"><img src="img/m-menu.png" width="780" height="1688" alt="390px 導覽選單開啟狀態" loading="lazy"></div><figcaption class="cap">導覽選單</figcaption></figure>
@@ -731,14 +417,12 @@ html:has(dialog[open]){overflow:hidden}
     <div class="proto-head">
       <div>
         <div class="kicker">06 Prototype</div>
-        <h2>親自走一次<br>現金流規劃流程</h2>
+        <h2>操作現金流規劃流程</h2>
       </div>
       <div>
-        <p>首頁 → 領息目標 → 商品探索 → 加入組合 → 持股試算 → ETF 專區。建議用桌機瀏覽。</p>
+        <p>首頁 → 領息目標 → 商品探索 → 加入組合 → 持股試算 → ETF 專區。建議以桌機瀏覽。</p>
         <div class="actions">
           <a class="btn" href="https://www.figma.com/proto/xqBQmoJsfIgLdX9V1qCLr9/?page-id=43%3A2&amp;node-id=43-3&amp;starting-point-node-id=43%3A3&amp;scaling=scale-down-width" target="_blank" rel="noopener">開啟 Prototype ↗</a>
-          <a class="btn ghost" href="https://www.figma.com/design/xqBQmoJsfIgLdX9V1qCLr9/?node-id=43-2" target="_blank" rel="noopener">Figma 設計檔 ↗</a>
-          <a class="btn ghost" href="https://www.figma.com/board/q8Kphjm2ogH89IEBm886EF/" target="_blank" rel="noopener">FigJam ↗</a>
         </div>
       </div>
     </div>
@@ -771,7 +455,8 @@ html:has(dialog[open]){overflow:hidden}
 <footer>
   <div class="wrap">
     <h4>聲明與資料來源</h4>
-    本專案為自主改版提案，非國泰投信官方服務。配息資料來源：國泰投信、臺灣證券交易所及 MoneyDJ；資料基準日 2026/11/30。<br>
+    本作品為個人自主設計提案，僅供設計作品集展示，非國泰投信官方網站或委託專案。<br>
+    配息資料來源：國泰投信、臺灣證券交易所及 MoneyDJ；資料基準日 2026/11/30。<br>
     歷史試算為假設持有的歷史換算，不是實際入帳，也不代表未來；畫面中的股數與金額為示範值，並非投資建議。<br>
     配息不保證，過去績效不代表未來；投資前請詳閱公開說明書。
   </div>
@@ -784,123 +469,8 @@ html:has(dialog[open]){overflow:hidden}
   <div class="dbody" id="vbody"><img id="vimg" alt=""></div>
 </dialog>
 
-<script>
-(function(){
-  var $=function(id){return document.getElementById(id)};
-  // 整合作品集時填入網址與專案名稱
-  var PORTFOLIO={
-    home:{href:''},
-    prev:{href:'',title:''},
-    next:{href:'',title:''}
-  };
-  [].forEach.call(document.querySelectorAll('[data-nav]'),function(a){
-    var c=PORTFOLIO[a.dataset.nav];
-    if(!c.href)return;
-    a.href=c.href;a.hidden=false;
-    var t=a.querySelector('[data-title]');if(t)t.textContent=c.title;
-    if(a.closest('#pager'))$('pager').hidden=false;
-  });
-  var links=[].slice.call(document.querySelectorAll('#toc a'));
-  var secs=links.map(function(a){return $(a.hash.slice(1))});
-  var cur=-1;
-  function onScroll(){
-    var h=document.documentElement.scrollHeight-innerHeight;
-    $('prog').style.width=(h>0?scrollY/h*100:0)+'%';
-    $('toTop').classList.toggle('off',scrollY<innerHeight);
-    var n=-1;
-    secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.4)n=i});
-    if(n===cur)return;
-    cur=n;
-    links.forEach(function(a,i){a.setAttribute('aria-current',i===n?'true':'false')});
-    if(n>=0){var nav=$('toc'),a=links[n];nav.scrollLeft=a.offsetLeft-nav.offsetLeft-nav.clientWidth/2+a.offsetWidth/2}
-  }
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-
-  var range=document.querySelector('#compare input');
-  range.addEventListener('input',function(){$('compare').style.setProperty('--p',range.value+'%')});
-
-  var dlg=$('viewer'),vimg=$('vimg'),vbody=$('vbody'),vsize=$('vsize');
-  function size(actual){vbody.classList.toggle('actual',actual);vsize.textContent=actual?'符合視窗':'原始大小'}
-  [].forEach.call(document.querySelectorAll('[data-zoom]'),function(b){
-    b.addEventListener('click',function(){
-      var img=b.querySelector('img');
-      vimg.src=b.dataset.src||img.getAttribute('src');vimg.alt=img.alt;
-      $('vtitle').textContent=b.dataset.zoom;size(false);dlg.showModal();vbody.scrollTo(0,0);
-    });
-  });
-  vsize.addEventListener('click',function(){size(!vbody.classList.contains('actual'))});
-  $('vclose').addEventListener('click',function(){dlg.close()});
-  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-
-  $('load').addEventListener('click',function(){
-    var f=document.createElement('iframe');
-    f.title='Figma Prototype';f.allowFullscreen=true;
-    f.src='https://embed.figma.com/proto/xqBQmoJsfIgLdX9V1qCLr9/?page-id=43%3A2&node-id=43-3&starting-point-node-id=43%3A3&scaling=scale-down-width&embed-host=share';
-    $('player').replaceChildren(f);
-  });
-
-  // 04 Design Highlights：共用展示舞台。條件允許時釘住並依捲動進度切換；否則維持一般直式排列。
-  (function(){
-    var sec=$('highlights'),track=$('track'),pin=$('pin'),story=$('story');
-    var frames=[].slice.call(track.querySelectorAll('.frame')),
-        copies=[].slice.call(track.querySelectorAll('.hl-copy')),
-        chips=[].slice.call($('snav').querySelectorAll('button')),
-        N=frames.length,cur=-1,on=false,step=0,ticking=false;
-    track.style.setProperty('--n',N);
-    track.style.setProperty('--step','max(240px,34svh)');
-    var mq=matchMedia('(min-width:1100px) and (min-height:560px) and (prefers-reduced-motion:no-preference)');
-    function fits(){
-      // 固定區域不可超出畫面：左欄說明（含導覽）需放得進舞台高度
-      var h=pin.clientHeight-24,max=0,nav=$('snav').offsetHeight+22;
-      copies.forEach(function(c){var o=c.style.cssText;c.style.cssText='visibility:hidden;opacity:0';max=Math.max(max,c.scrollHeight);c.style.cssText=o});
-      return max+nav<=h;
-    }
-    function set(i){
-      if(i===cur)return;cur=i;
-      var hl=+frames[i].dataset.hl;
-      pin.dataset.hl=hl;
-      frames.forEach(function(f,k){f.classList.toggle('on',k===i);f.classList.toggle('past',k<i)});
-      copies.forEach(function(c){c.classList.toggle('on',+c.dataset.hl===hl)});
-      chips.forEach(function(b){b.setAttribute('aria-current',+b.dataset.hl===hl?'step':'false')});
-      var inHl=frames.filter(function(f){return +f.dataset.hl===hl}),idx=inHl.indexOf(frames[i]);
-      [].forEach.call(track.querySelectorAll('.hl-copy.on .subs i'),function(d,k){d.classList.toggle('on',k===idx)});
-      [].forEach.call(track.querySelectorAll('.steps4 li'),function(li){li.classList.toggle('cur',hl===3&&+li.dataset.sub===idx)});
-    }
-    function progress(){
-      ticking=false;if(!on)return;
-      var total=track.offsetHeight-pin.offsetHeight;if(total<=0)return;
-      var p=Math.min(Math.max((56-track.getBoundingClientRect().top)/total,0),.9999);
-      set(Math.floor(p*N));
-    }
-    function enable(){
-      if(on)return;on=true;sec.classList.add('pinned');cur=-1;
-      if(!fits()){disable();return}
-      step=track.offsetHeight-pin.offsetHeight;progress();
-    }
-    function disable(){
-      on=false;sec.classList.remove('pinned');cur=-1;
-      frames.forEach(function(f){f.classList.remove('on','past')});copies.forEach(function(c){c.classList.remove('on')});
-      [].forEach.call(track.querySelectorAll('.steps4 li'),function(li){li.classList.remove('cur')});
-    }
-    function evaluate(){mq.matches?(on?(fits()||disable()):enable()):(on&&disable())}
-    chips.forEach(function(b){b.addEventListener('click',function(){
-      if(!on)return;
-      var hl=+b.dataset.hl,i=frames.findIndex(function(f){return +f.dataset.hl===hl});
-      var total=track.offsetHeight-pin.offsetHeight;
-      scrollTo({top:track.getBoundingClientRect().top+scrollY-56+total*(i+.5)/N});
-    })});
-    addEventListener('scroll',function(){if(on&&!ticking){ticking=true;requestAnimationFrame(progress)}},{passive:true});
-    addEventListener('resize',function(){evaluate();progress()});
-    (mq.addEventListener?mq.addEventListener('change',evaluate):mq.addListener(evaluate));
-    evaluate();
-  })();
-
-  if('IntersectionObserver' in window){
-    document.documentElement.classList.add('js');
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-    [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
-  }
-})();
-</script>
+<script src="js/main.js"></script>
+<script src="js/image-viewer.js"></script>
+<script src="js/sticky-scroll.js"></script>
 </body>
 </html>
