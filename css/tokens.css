@@ -1,0 +1,8 @@
+/* Design tokens: colors, layout, type, easing */
+:root{
+  --paper:#f8f6f1;--warm:#f1ede4;--white:#fff;--ink:#1f2328;--muted:#5b6168;--line:#ded8cc;
+  --green:#0b5d45;--deep:#083f31;--mint:#e3f1ec;--navy:#17233c;--amber:#9b6414;
+  --wide:1200px;--xwide:1360px;--gutter:clamp(20px,5vw,64px);--y:clamp(64px,7.5vw,112px);
+  --num:"Inter","Noto Sans TC",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}

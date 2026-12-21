@@ -1,0 +1,75 @@
+/* 04 Design Highlights: sticky-scroll stage, states, transitions */
+/* 04 — shared stage. Default = plain vertical reading order. */
+.hl{padding-block:clamp(56px,7vw,88px);border-top:1px solid var(--line)}
+.hl:first-of-type{border-top:0;padding-top:clamp(28px,4vw,48px)}
+.hl-copy{max-width:720px}
+.hl-copy h3{font-size:clamp(22px,2vw,28px)}
+.hl-copy h3 span{display:block;font-size:.72em;font-weight:500;line-height:1.5;margin-top:4px;opacity:.7}
+.hl-copy>p{margin-top:14px}
+.hl-frames{display:grid;gap:clamp(28px,4vw,48px);margin-top:36px;max-width:1000px}
+.frame{margin:0;min-width:0}
+.frame.row .shot{width:min(100%,420px);margin:0 auto}
+.s-nav,.subs{display:none}
+.hl[data-hl="4"]{background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}
+.hl[data-hl="4"] h3,.hl[data-hl="4"] h4,.hl[data-hl="4"] dt{color:#fff}
+.hl[data-hl="4"] p,.hl[data-hl="4"] .cap,.hl[data-hl="4"] dd{color:#cfe3da}
+.subs{gap:6px;margin-bottom:18px}
+.subs i{width:28px;height:3px;border-radius:2px;background:var(--line);transition:background-color .3s}
+.subs i.on{background:var(--green)}
+.hl[data-hl="4"] .subs i{background:#ffffff40}.hl[data-hl="4"] .subs i.on{background:#8fd0b3}
+.s-nav button{width:36px;height:36px;border-radius:50%;border:1px solid #1f232840;background:transparent;color:var(--ink);font:700 14px/1 var(--num);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.s-nav button:hover{background:var(--paper)}
+.s-nav button[aria-current="step"]{background:var(--green);border-color:var(--green);color:#fff}
+.pin[data-hl="4"] .s-nav button{border-color:#ffffff59;color:#fff}
+.pin[data-hl="4"] .s-nav button:hover{background:#ffffff1a}
+.pin[data-hl="4"] .s-nav button[aria-current="step"]{background:#8fd0b3;border-color:#8fd0b3;color:var(--deep)}
+
+/* 04 — pinned mode (JS adds .pinned when width, height and motion preference allow) */
+.pinned .track{height:calc(var(--n) * var(--step) + 100svh - 56px)}
+.pinned .pin{position:sticky;top:56px;height:calc(100svh - 56px);display:flex;align-items:center;background:var(--white);transition:background-color .6s var(--ease)}
+.pinned .pin[data-hl="4"]{background:var(--deep)}
+.pinned .story{width:100%;display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);grid-template-rows:auto auto;column-gap:clamp(32px,3.5vw,48px);align-content:center;--imgh:calc(100svh - 56px - 32px - 56px)}
+.pinned .s-nav{display:flex;gap:8px;grid-column:1;grid-row:1;margin-bottom:22px}
+.pinned .subs{display:flex}
+.pinned .hl,.pinned .hl-frames{display:contents}
+.pinned .hl-copy{grid-column:1;grid-row:2;align-self:start}
+.pinned .hl-copy h3{font-size:clamp(21px,1.9vw,26px);line-height:1.4}
+.pinned .hl-copy>p{font-size:14.5px;margin-top:10px;line-height:1.75}
+.pinned .legend,.pinned .steps4{gap:8px;margin-top:16px}
+.pinned .legend li,.pinned .steps4 li,.pinned .states-list p,.pinned .defs dd{font-size:13px;line-height:1.6}
+.pinned .legend b,.pinned .steps4 b,.pinned .states-list h4{font-size:14px}
+.pinned .states-list{margin-top:14px}
+.pinned .states-list li{padding:8px 0}
+.pinned .defs{margin-top:14px}.pinned .defs div{padding:8px 0}
+.pinned .steps4 li{opacity:.5;transition:opacity .35s}
+.pinned .steps4 li.cur{opacity:1}
+.pinned .frame{grid-column:2;grid-row:1/-1;height:0;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transform:translateY(28px)}
+.pinned .frame>*{flex:none}
+.pinned .frame.past{transform:translateY(-28px)}
+.pinned .hl-copy{transform:translateY(12px)}
+.pinned .frame,.pinned .hl-copy{opacity:0;visibility:hidden;transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
+.pinned .frame.on,.pinned .hl-copy.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.pinned .frame .shot{width:min(100%,calc(var(--imgh) * var(--r,1.6)))}
+.pinned .frame.wide{width:100%}
+.pinned .frame.wide .magnify{width:100%}
+.pinned .frame.row{flex-direction:row;justify-content:center;gap:40px}
+.pinned .frame.row .shot{width:calc(var(--imgh) * var(--r));max-width:46%;flex:none;margin:0}
+.pinned .frame.row .cap{max-width:300px;font-size:14px}
+.pinned .hl{padding:0;border:0}
+.pinned .frame .cap{margin:0;text-align:center}
+/* 矮視窗（一般筆電、含縮放後的 Windows 筆電）：緊湊左欄、放大右欄可用高度 */
+@media (max-height:720px){
+  .pinned .story{--imgh:calc(100svh - 56px - 24px - 44px)}
+  .pinned .s-nav{margin-bottom:12px}
+  .pinned .s-nav button{width:30px;height:30px;font-size:13px}
+  .pinned .subs{margin-bottom:10px}
+  .pinned .refmini .more{display:none}
+  .pinned .refmini{grid-template-columns:64px minmax(0,1fr);margin-top:8px;padding-top:8px}
+  .pinned .hl-copy h3{font-size:19px;line-height:1.35}
+  .pinned .hl-copy>p{font-size:13px;line-height:1.65;margin-top:6px}
+  .pinned .legend,.pinned .steps4{gap:6px;margin-top:10px}
+  .pinned .legend li,.pinned .steps4 li,.pinned .states-list p,.pinned .defs dd{font-size:12.5px;line-height:1.55}
+  .pinned .legend b,.pinned .steps4 b,.pinned .states-list h4,.pinned .defs dt{font-size:13px}
+  .pinned .states-list{margin-top:8px}.pinned .states-list li{padding:5px 0}
+  .pinned .defs{margin-top:8px}.pinned .defs div{padding:5px 0}
+}

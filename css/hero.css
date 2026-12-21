@@ -1,0 +1,24 @@
+/* Hero */
+/* ---- hero ---- */
+.hero{padding-top:clamp(32px,4vw,56px)}
+.hero-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:end}
+.hero-head>:first-child{grid-column:1/8}
+.hero-side{grid-column:8/13}
+.hero-side p{font-size:16px}
+.badge{margin-top:16px;font-size:14px;letter-spacing:.04em;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:6px;background:var(--green);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--green);cursor:pointer}
+.tools{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:18px;font-size:14px}
+.hero-side .tools{font-size:14px}
+.tools a{display:inline-flex;align-items:center;gap:7px;min-height:32px;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+.tools a:hover{color:var(--green);border-bottom-color:currentColor}
+.tools .ext{opacity:.7}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#1f232840}
+.btn.ghost:hover{background:var(--white)}
+.stage{position:relative;margin-top:clamp(24px,3vw,40px);padding:0 9% clamp(32px,4vw,56px) 0}
+.stage .phone{position:absolute;right:0;bottom:0;width:19%;min-width:104px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 40px;border-block:1px solid var(--line);padding:18px 0;margin-top:40px;font-size:14px}
+.facts div{display:flex;gap:12px}
+.facts dt{color:var(--muted)}
+.facts dd{font-weight:700}
