@@ -189,8 +189,23 @@
       <div class="states">
         <div><h4>沒有符合結果</h4><p>說明原因，可放寬或重設條件。</p></div>
         <div><h4>歷史試算未達目標</h4><p>只呈現差距，不建議加碼。</p></div>
-        <div><h4>組合是空的</h4><p>引導回探索或月曆，不阻擋瀏覽。</p></div>
+        <div><h4>組合是空的</h4><p>清空組合保留原領息目標；未設定目標時不預填。</p></div>
       </div>
+    </div>
+
+    <div class="wfs rv">
+      <figure>
+        <button class="zoom" type="button" data-zoom="領息目標編輯｜保留兩檔商品"><img src="img/goal-edit-12000.png" width="1800" height="1125" alt="領息目標編輯：目前目標 NT$ 12,000，組合仍有 2 檔商品" loading="lazy"></button>
+        <figcaption class="cap">編輯目標｜保留已加入的 2 檔商品，不重設組合。</figcaption>
+      </figure>
+      <figure>
+        <button class="zoom" type="button" data-zoom="清空組合｜保留 NT$ 12,000 目標"><img src="img/drawer-empty-12000.png" width="976" height="1896" alt="組合 0 檔，保留每月 NT$ 12,000 目標" loading="lazy"></button>
+        <figcaption class="cap">清空組合｜目標保留。</figcaption>
+      </figure>
+      <figure>
+        <button class="zoom" type="button" data-zoom="空組合｜未設定目標"><img src="img/drawer-empty-no-goal.png" width="976" height="1896" alt="組合 0 檔，尚未設定領息目標" loading="lazy"></button>
+        <figcaption class="cap">未設定目標｜不預填金額。</figcaption>
+      </figure>
     </div>
 
     <div class="wfs rv">
@@ -287,11 +302,11 @@
           <div class="hl-copy" data-hl="3">
             <div class="subs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>跨頁共用領息組合<span>選一次，帶到試算</span></h3>
-            <p>組合是選用功能，暫存於瀏覽器、不需登入。頁首入口全站固定，三種入口共用同一份 1–5 檔組合。</p>
+            <p>組合是選用功能，設計為瀏覽器暫存、不需登入。頁首入口全站固定，三種入口共用同一份 1–5 檔組合。</p>
             <ol class="steps4">
               <li data-sub="0"><b><i>1</i>設定目標</b>主要情境：每月想領 NT$ 8,000，僅與歷史配息比較。</li>
               <li data-sub="1"><b><i>2</i>帶著目標挑商品</b>加入兩檔後，歷史配息覆蓋 8／12 個月。</li>
-              <li data-sub="2"><b><i>3</i>隨時確認組合</b>清空組合、清除目標、清除篩選三者互不影響。</li>
+              <li data-sub="2"><b><i>3</i>隨時確認組合</b>清空組合保留領息目標；未設定目標時獨立顯示。</li>
               <li data-sub="3"><b><i>4</i>輸入持有股數</b>商品已帶入；示範值非投資建議。</li>
             </ol>
             <div class="refmini"><button class="zoom" type="button" data-zoom="原網站：ETF 月曆生成機選擇畫面（2026/12/21 截圖）"><img src="img/before-generator.png" width="744" height="858" alt="原網站月曆生成機：月配、季配、半年配、年配分頁，列出 00878、00687B、00725B 供選擇" loading="lazy"></button><p><b>原站對照・月曆生成機</b>依配息頻率分頁選配商品，確認後生成月曆。<span class="more">新版改為篩選與比較，並可持續調整領息組合。</span></p></div>
@@ -307,7 +322,7 @@
           </figure>
           <figure class="frame row" data-hl="3" style="--r:0.515">
             <div class="shot"><button class="zoom" type="button" data-zoom="我的領息組合 Drawer"><img src="img/drawer@2x.png" width="976" height="1896" alt="我的領息組合抽屜：兩檔商品、覆蓋月份、領息目標" loading="lazy"></button></div>
-            <figcaption class="cap"><b class="cn">3</b>隨時確認組合｜抽屜開關時，背景保留捲動位置與篩選狀態。</figcaption>
+            <figcaption class="cap"><b class="cn">3</b>隨時確認組合｜抽屜開關時，背景保留捲動位置與篩選狀態；清空不等於清除目標。</figcaption>
           </figure>
           <figure class="frame" data-hl="3" style="--r:1.6">
             <div class="shot"><button class="zoom" type="button" data-zoom="持有股數"><img src="img/calc@2x.jpg" width="2880" height="1800" alt="我的領息組合頁：各輸入 20,000 股" loading="lazy"></button></div>
@@ -330,12 +345,12 @@
           </div>
           <div class="hl-frames">
           <figure class="frame" data-hl="4" style="--r:2.435">
-            <div class="shot"><button class="zoom" type="button" data-zoom="歷史配息情境試算（完整結果區）" data-src="img/trial.png"><img src="img/trial-summary.png" width="1656" height="680" alt="期間已發放 NT$ 89,000，月均 NT$ 7,417，與目標差距 −NT$ 583；達標 8 個月，未覆蓋 4 個月" loading="lazy"></button></div>
-            <figcaption class="cap">主要情境：月均 NT$ 7,417，差距 −NT$ 583；8 個月達標、4 個月未覆蓋。點圖查看完整結果區。</figcaption>
+            <div class="shot"><button class="zoom" type="button" data-zoom="NT$ 8,000 目標｜完整試算結果" data-src="img/trial-8000-full.png"><img src="img/trial-8000-summary.png" width="1656" height="680" alt="目標 NT$ 8,000，歷史試算合計 NT$ 89,000，月均 NT$ 7,417，差距 −NT$ 583" loading="lazy"></button></div>
+            <figcaption class="cap">NT$ 8,000 目標｜月均 NT$ 7,417，差距 −NT$ 583；8 個月達標、4 個月未覆蓋。點圖查看完整圖表。</figcaption>
           </figure>
-          <figure class="frame" data-hl="4" style="--r:2.359">
-            <div class="shot"><button class="zoom" type="button" data-zoom="歷史配息情境試算（完整結果區）" data-src="img/trial.png"><img src="img/trial-chart.png" width="1656" height="702" alt="每月試算金額長條圖，含每月目標 NT$ 8,000 虛線；1、4、7、10 月為 0" loading="lazy"></button></div>
-            <figcaption class="cap">虛線為每月目標。調高至 NT$ 12,000 後：2 個月達標、6 個月未達標、4 個月未覆蓋。示範股數，非建議。</figcaption>
+          <figure class="frame" data-hl="4" style="--r:2.435">
+            <div class="shot"><button class="zoom" type="button" data-zoom="NT$ 12,000 目標｜完整試算結果" data-src="img/trial-12000-full.png"><img src="img/trial-12000-summary.png" width="1656" height="680" alt="目標 NT$ 12,000，歷史試算合計 NT$ 89,000，月均 NT$ 7,417，差距 −NT$ 4,583" loading="lazy"></button></div>
+            <figcaption class="cap">NT$ 12,000 目標｜差距 −NT$ 4,583；2 個月達標、6 個月未達標、4 個月未覆蓋。點圖查看完整圖表。</figcaption>
           </figure>
           </div>
         </article>
@@ -349,7 +364,7 @@
   <div class="wrap">
     <div class="kicker">05 Design System</div>
     <h2>元件與設計規範</h2>
-    <p class="lead">商品識別環、月份條與提醒元件承載金融資訊的表達；色彩與文字以變數管理。圓角偏小（4–8px），維持方正沉穩。</p>
+    <p class="lead">商品識別環、月份條與提醒元件承載金融資訊的表達；色彩以語意變數、文字以 Text Styles 管理；試算差距卡共用兩種狀態。圓角偏小（4–8px），維持方正沉穩。</p>
 
     <div class="bento rv">
       <div class="s7 stack">
@@ -357,7 +372,10 @@
         <figure class="tile"><button class="zoom" type="button" data-zoom="MonthStrip 元件"><img src="img/ds-strip.png" width="2496" height="368" alt="MonthStrip 月份條" loading="lazy"></button><figcaption>MonthStrip：商品列、篩選與主打卡共用。</figcaption></figure>
         <figure class="tile"><button class="zoom" type="button" data-zoom="Notice 元件"><img src="img/ds-notice.png" width="1500" height="604" alt="Notice 提醒元件" loading="lazy"></button><figcaption>Notice：假設與揭露採固定樣式。</figcaption></figure>
       </div>
-      <figure class="tile s5"><button class="zoom" type="button" data-zoom="Button 元件"><img src="img/ds-button.png" width="1784" height="1152" alt="Button 元件各種狀態" loading="lazy"></button><figcaption>Button：主要、框線、文字三層，含四種狀態。</figcaption></figure>
+      <div class="s5 stack">
+        <figure class="tile"><button class="zoom" type="button" data-zoom="Button 元件"><img src="img/ds-button.png" width="1784" height="1152" alt="Button 元件各種狀態" loading="lazy"></button><figcaption>Button：主要、框線、文字三層，含四種狀態。</figcaption></figure>
+        <figure class="tile"><button class="zoom" type="button" data-zoom="KPI 元件｜Default 與 Notice"><img src="img/ds-kpi.png" width="1099" height="268" alt="KPI 卡片 Default 與 Notice 狀態，顯示不同目標差距" loading="lazy"></button><figcaption>KPI：Default／Notice；標籤、金額及操作文字可替換。</figcaption></figure>
+      </div>
     </div>
 
     <ul class="swatches rv" aria-label="主要色彩">
@@ -421,7 +439,7 @@
         <h2>操作現金流規劃流程</h2>
       </div>
       <div>
-        <p>首頁 → 領息目標 → 商品探索 → 加入組合 → 持股試算 → ETF 專區。試算差距卡可切換 NT$ 8,000 / NT$ 12,000 情境。建議以桌機瀏覽。</p>
+        <p>首頁 → 領息目標 → 商品探索 → 加入組合 → 持股試算 → ETF 專區。試算差距卡可切換 NT$ 8,000／NT$ 12,000 固定示範情境，非即時金融試算。建議以桌機瀏覽。</p>
         <div class="actions">
           <a class="btn" href="https://www.figma.com/proto/xqBQmoJsfIgLdX9V1qCLr9/?page-id=43%3A2&amp;node-id=43-3&amp;starting-point-node-id=43%3A3&amp;scaling=scale-down-width" target="_blank" rel="noopener">開啟 Prototype ↗</a>
         </div>
