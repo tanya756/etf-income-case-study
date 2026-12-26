@@ -2,7 +2,12 @@
 (function(){
   var $=function(id){return document.getElementById(id)};
   var range=document.querySelector('#compare input');
-  range.addEventListener('input',function(){$('compare').style.setProperty('--p',range.value+'%')});
+  function show(){$('compare').style.setProperty('--p',range.value+'%')}
+  range.addEventListener('input',show);
+  // 手指其實是要捲頁時（瀏覽器接手手勢），還原原本的比較位置
+  var before=range.value;
+  range.addEventListener('pointerdown',function(){before=range.value});
+  range.addEventListener('pointercancel',function(){range.value=before;show()});
 
   var dlg=$('viewer'),vimg=$('vimg'),vbody=$('vbody'),vsize=$('vsize');
   function size(actual){vbody.classList.toggle('actual',actual);vsize.textContent=actual?'符合視窗':'原始大小'}

@@ -3,8 +3,8 @@
   var $=function(id){return document.getElementById(id)};
   // 整合作品集時填入網址與專案名稱
   var PORTFOLIO={
-    home:{href:''},
-    prev:{href:'',title:''},
+    home:{href:'https://tanya756.github.io/portfolio2026/home.html#work'},
+    prev:{href:'https://tanya756.github.io/pocket-weather-site/',title:'Pocket Weather'},
     next:{href:'',title:''}
   };
   [].forEach.call(document.querySelectorAll('[data-nav]'),function(a){

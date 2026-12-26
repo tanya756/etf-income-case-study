@@ -10,7 +10,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5d45'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='8' stroke-dasharray='17.800 8.900'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/hero.css">
@@ -61,9 +62,9 @@
   </div>
   <div class="stage">
     <div class="shot"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-      <button class="zoom" type="button" data-zoom="改版後首頁（桌機 1440）"><img src="img/home@2x.jpg" width="2880" height="1800" alt="桌機首頁：為理想生活，多一份準備。兩個按鈕為探索配息 ETF 與查看配息月曆" fetchpriority="high"></button>
+      <button class="zoom" type="button" data-zoom="改版後首頁（桌機 1440）"><img src="img/home@2x.jpg" srcset="img/home-960.jpg 960w, img/home-1440.jpg 1440w, img/home@2x.jpg 2880w" sizes="(max-width: 720px) 92vw, (max-width: 1400px) 90vw, 1240px" width="2880" height="1800" alt="桌機首頁：為理想生活，多一份準備。兩個按鈕為探索配息 ETF 與查看配息月曆" fetchpriority="high"></button>
     </div>
-    <div class="phone"><img src="img/m-hero.jpg" width="780" height="1688" alt="390px 手機版首頁"></div>
+    <div class="phone"><img src="img/m-hero.jpg" srcset="img/m-hero-390.jpg 390w, img/m-hero.jpg 780w" sizes="(max-width: 720px) 34vw, 260px" width="780" height="1688" alt="390px 手機版首頁"></div>
   </div>
 </header>
 <div class="wrap">
@@ -116,14 +117,14 @@
       <figure class="before">
         <div class="lab"><b>Before</b>原網站首頁</div>
         <div class="shot"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <button class="zoom" type="button" data-zoom="原網站首頁（國泰投信 ETF 息收網站，2026/12/21 截圖）"><img src="img/before-home.jpg" width="1910" height="952" alt="原網站首頁：00400A 主視覺橫幅、配息 ETF 總覽等導覽，下方為「12 月配息時程」入口" loading="lazy"></button>
+          <button class="zoom" type="button" data-zoom="原網站首頁（國泰投信 ETF 息收網站，2026/12/21 截圖）"><img src="img/before-home.jpg" srcset="img/before-home-960.jpg 960w, img/before-home-1440.jpg 1440w, img/before-home.jpg 1910w" sizes="(max-width: 720px) 92vw, 1240px" width="1910" height="952" alt="原網站首頁：00400A 主視覺橫幅、配息 ETF 總覽等導覽，下方為「12 月配息時程」入口" loading="lazy"></button>
         </div>
         <figcaption>以主打商品與配息活動作為主要溝通入口。</figcaption>
       </figure>
       <figure class="after">
         <div class="lab"><b>After</b>改版後首頁</div>
         <div class="shot"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <button class="zoom" type="button" data-zoom="改版後首頁（桌機 1440）"><img src="img/home@2x.jpg" width="2880" height="1800" alt="改版後首頁：為理想生活，多一份準備；探索配息 ETF、查看配息月曆" loading="lazy"></button>
+          <button class="zoom" type="button" data-zoom="改版後首頁（桌機 1440）"><img src="img/home@2x.jpg" srcset="img/home-960.jpg 960w, img/home-1440.jpg 1440w, img/home@2x.jpg 2880w" sizes="(max-width: 720px) 92vw, (max-width: 1400px) 90vw, 1240px" width="2880" height="1800" alt="改版後首頁：為理想生活，多一份準備；探索配息 ETF、查看配息月曆" loading="lazy"></button>
         </div>
         <figcaption>以生活情境與投資需求為入口，整合商品探索、配息資訊及領息規劃。</figcaption>
       </figure>
@@ -213,7 +214,7 @@
     <div class="wfs rv">
       <figure>
         <div class="compare" id="compare">
-          <img src="img/home@2x.jpg" width="2880" height="1800" alt="首頁定稿" loading="lazy">
+          <img src="img/home@2x.jpg" srcset="img/home-960.jpg 960w, img/home-1440.jpg 1440w, img/home@2x.jpg 2880w" sizes="(max-width: 720px) 92vw, (max-width: 1400px) 90vw, 1240px" width="2880" height="1800" alt="首頁定稿" loading="lazy">
           <img class="before" src="img/wf-hero-crop.png" width="1440" height="800" alt="首頁 Wireframe" loading="lazy">
           <span class="handle" aria-hidden="true"></span>
           <span class="tag l">Wireframe</span><span class="tag r">定稿</span>
@@ -426,7 +427,7 @@
         <p class="lead">390px 行動版聚焦首頁、導覽與版面配置：主視覺移至上方，按鈕改為全寬；主導覽收進選單，「我的領息組合」維持在頁首。</p>
         <p class="cap">展示範圍為首頁與導覽，非完整的手機 Prototype。</p>
       </div>
-      <figure><div class="phone"><img src="img/m-hero.jpg" width="780" height="1688" alt="390px 首頁：圖在上、文字與全寬按鈕在下" loading="lazy"></div><figcaption class="cap">首頁</figcaption></figure>
+      <figure><div class="phone"><img src="img/m-hero.jpg" srcset="img/m-hero-390.jpg 390w, img/m-hero.jpg 780w" sizes="(max-width: 720px) 34vw, 260px" width="780" height="1688" alt="390px 首頁：圖在上、文字與全寬按鈕在下" loading="lazy"></div><figcaption class="cap">首頁</figcaption></figure>
       <figure><div class="phone"><img src="img/m-menu.png" width="780" height="1688" alt="390px 導覽選單開啟狀態" loading="lazy"></div><figcaption class="cap">導覽選單</figcaption></figure>
     </div>
   </div>
@@ -449,7 +450,7 @@
     </div>
 
     <div class="player" id="player">
-      <img src="img/home@2x.jpg" width="2880" height="1800" alt="" loading="lazy">
+      <img src="img/home@2x.jpg" srcset="img/home-960.jpg 960w, img/home-1440.jpg 1440w, img/home@2x.jpg 2880w" sizes="(max-width: 720px) 92vw, (max-width: 1400px) 90vw, 1240px" width="2880" height="1800" alt="" loading="lazy">
       <button class="btn" type="button" id="load">▶ 在此頁操作 Prototype</button>
     </div>
 
