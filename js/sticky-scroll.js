@@ -55,5 +55,7 @@
     addEventListener('resize',function(){evaluate();progress()});
     (mq.addEventListener?mq.addEventListener('change',evaluate):mq.addListener(evaluate));
     evaluate();
+    // 網頁字型載入後文字高度會變，重新確認左欄放得下
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){evaluate();progress()});
   })();
 })();
