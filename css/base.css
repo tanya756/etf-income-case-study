@@ -59,7 +59,7 @@ footer h4{color:var(--ink);font-size:14px;margin-bottom:8px}
 
 .to-top{position:fixed;right:20px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:2px solid var(--green);background:#fff;color:var(--green);display:grid;place-items:center;text-decoration:none;font-size:20px;transition:opacity .3s,visibility .3s}
 .to-top.off{opacity:0;visibility:hidden}
-dialog{border:0;padding:0;width:96vw;max-width:96vw;height:94vh;max-height:94vh;background:var(--paper);border-radius:10px;overflow:hidden}
+dialog{border:0;padding:0;width:96vw;max-width:96vw;height:94vh;max-height:94vh;height:94dvh;max-height:94dvh;background:var(--paper);border-radius:10px;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#0e1628e6}
 .dbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px 8px 20px;font-size:13px;border-bottom:1px solid var(--line)}
